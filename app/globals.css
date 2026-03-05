@@ -1,26 +1,170 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ── Spatial Glass Theme ─────────────────────────────────────────────────────
+ * Palette: Deep Space (#030305) / Carbon-Ice (slate/sky) / Glass morphism
+ * Always-dark premium spatial UI
+ * ─────────────────────────────────────────────────────────────────────────── */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #030305;
+  --color-bg-surface: #0a0a0f;
+  --color-text: rgba(255, 255, 255, 0.7);
+  --color-text-strong: rgba(255, 255, 255, 0.95);
+  --color-text-muted: rgba(255, 255, 255, 0.4);
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(148, 163, 184, 0.3);
+  --color-accent: rgba(148, 163, 184, 0.5);
+  --color-accent-fg: #ffffff;
+  --color-danger: #EF4444;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --bg: #030305;
+  --bg-surface: #0a0a0f;
+  --text: rgba(255, 255, 255, 0.7);
+  --text-strong: rgba(255, 255, 255, 0.95);
+  --text-muted: rgba(255, 255, 255, 0.4);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(148, 163, 184, 0.3);
+  --accent: rgba(148, 163, 184, 0.5);
+  --accent-fg: #ffffff;
+  --btn-bg: linear-gradient(to right, #f1f5f9, #e0f2fe);
+  --btn-fg: #0f172a;
+  --danger: #EF4444;
+  --danger-light: rgba(239, 68, 68, 0.1);
+  --success: #22C55E;
+  --success-light: rgba(34, 197, 94, 0.1);
+}
+
+/* ── Base ──────────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #030305;
+  color: rgba(255, 255, 255, 0.7);
+  min-height: 100vh;
+}
+
+/* ── Selection ─────────────────────────────────────────────────────────────── */
+::selection {
+  background: rgba(148, 163, 184, 0.3);
+  color: white;
+}
+
+/* ── Scrollbar — hidden ───────────────────────────────────────────────────── */
+* {
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE/Edge */
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  /* Chrome/Safari */
+}
+
+/* ── Focus ring — subtle spatial ───────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid rgba(148, 163, 184, 0.4);
+  outline-offset: 2px;
+}
+
+/* ── Ambient background blobs ──────────────────────────────────────────────── */
+.spatial-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.spatial-bg::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 70%;
+  height: 70%;
+  background: rgba(100, 116, 139, 0.15);
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  filter: blur(180px);
+  opacity: 0.6;
+  animation: ambientPulse 12s ease-in-out infinite;
+}
+
+.spatial-bg::after {
+  content: '';
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  width: 60%;
+  height: 60%;
+  background: rgba(56, 189, 248, 0.10);
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  filter: blur(150px);
+  opacity: 0.4;
+}
+
+@keyframes ambientPulse {
+
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
+}
+
+
+
+
+/* ── Glass input base ──────────────────────────────────────────────────────── */
+.spatial-input {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  padding: 0.875rem 1.25rem;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.9);
+  transition: all 0.2s;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.spatial-input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.spatial-input:hover {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: rgba(148, 163, 184, 0.3);
+}
+
+.spatial-input:focus {
+  outline: none;
+  border-color: rgba(148, 163, 184, 0.5);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* select dropdown bg */
+.spatial-input option {
+  background: #05050a;
+  color: white;
 }
