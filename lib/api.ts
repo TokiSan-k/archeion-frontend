@@ -3,7 +3,7 @@
  * Uses credentials: 'include' so the HttpOnly JWT cookie is sent automatically.
  */
 
-const BASE = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
+const BASE = process.env.NEXT_PUBLIC_API_URL;
 
 export class ApiError extends Error {
     constructor(public status: number, message: string) {

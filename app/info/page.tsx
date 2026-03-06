@@ -93,14 +93,6 @@ export default function InfoPage() {
                     <p className="text-xs text-white/30">
                         © {new Date().getFullYear()} Khush Santoki. All rights reserved.
                     </p>
-                    <div className="flex items-center gap-6">
-                        <a href="/privacy" className="text-xs text-white/30 hover:text-white/60 transition-colors">
-                            Privacy Policy
-                        </a>
-                        <a href="/terms" className="text-xs text-white/30 hover:text-white/60 transition-colors">
-                            Terms of Service
-                        </a>
-                    </div>
                 </div>
             </footer>
         </div>
