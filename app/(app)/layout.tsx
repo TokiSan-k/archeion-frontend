@@ -16,8 +16,9 @@ function AppGuard({ children }: { children: React.ReactNode }) {
 
     if (loading) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-[#030305]">
+            <div className="min-h-screen flex flex-col gap-4 items-center justify-center bg-[#030305]">
                 <div className="w-5 h-5 border-2 border-slate-400 border-t-transparent rounded-full animate-spin" />
+                <div className="text-slate-400 text-sm animate-pulse tracking-wide">Booting up server. This may take a while, bare with me.</div>
             </div>
         );
     }
